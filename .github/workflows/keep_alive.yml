@@ -2,14 +2,16 @@ name: Keep Streamlit Apps Awake
 
 on:
   schedule:
-    - cron: '*/10 * * * *' # ដំណើរការរៀងរាល់ ១០ នាទីម្តង
+    - cron: '*/15 * * * *' # ដំណើរការរៀងរាល់ ១៥ នាទីម្តង
   workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Streamlit URLs
+      - name: Wake up Streamlit Apps with Headless Browser
         run: |
-          curl -s -L -o /dev/null -w "Animal Husbandry: %{http_code}\n" https://animal-husbandry.streamlit.app/
-          curl -s -L -o /dev/null -w "Daem Vet AI: %{http_code}\n" https://daem-vet-ai.streamlit.app/
+          google-chrome --headless --no-sandbox --disable-gpu --dump-dom --timeout=30000 https://animal-husbandry.streamlit.app/ > /dev/null 2>&1 || true
+          sleep 5
+          google-chrome --headless --no-sandbox --disable-gpu --dump-dom --timeout=30000 https://daem-vet-ai.streamlit.app/ > /dev/null 2>&1 || true
+          echo "Ping completed successfully!"

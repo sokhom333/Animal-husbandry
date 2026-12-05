@@ -1,0 +1,15 @@
+name: Keep Streamlit Apps Awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *' # ដំណើរការរៀងរាល់ ១០ នាទីម្តង
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Streamlit URLs
+        run: |
+          curl -s -L -o /dev/null -w "Animal Husbandry: %{http_code}\n" https://animal-husbandry.streamlit.app/
+          curl -s -L -o /dev/null -w "Daem Vet AI: %{http_code}\n" https://daem-vet-ai.streamlit.app/
